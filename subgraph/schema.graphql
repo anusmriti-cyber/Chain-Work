@@ -1,0 +1,213 @@
+# ChainWork Subgraph Schema
+# Indexes all events from the EscrowFactory and ProjectEscrow smart contracts
+
+# Project entity represents a complete escrow project
+# ID Strategy: "{projectId}" (uint256 as string)
+type Project @entity(immutable: false) {
+  # Unique identifier: projectId
+  id: ID!
+
+  # Project ID from the smart contract
+  projectId: BigInt!
+
+  # Address of the deployed ProjectEscrow contract
+  escrowAddress: Bytes!
+
+  # Client address who created the project
+  client: Bytes!
+
+  # Freelancer address who accepted the project
+  freelancer: Bytes
+
+  # ERC20 token address (address(0) for ETH)
+  token: Bytes!
+
+  # Total project amount in smallest unit
+  totalAmount: BigInt!
+
+  # Current project status: CREATED, ACTIVE, COMPLETED, ABANDONED
+  status: String!
+
+  # IPFS hash of the project brief
+  ipfsBriefHash: String!
+
+  # Review window in seconds
+  reviewWindow: BigInt!
+
+  # All milestones associated with this project
+  milestones: [Milestone!]! @derivedFrom(field: "project")
+
+  # All submissions for this project
+  submissions: [Submission!]! @derivedFrom(field: "project")
+
+  # All disputes for this project
+  disputes: [Dispute!]! @derivedFrom(field: "project")
+
+  # Timestamp when project was created
+  createdAt: BigInt!
+
+  # Timestamp when project was completed (if applicable)
+  completedAt: BigInt
+
+  # Total amount refunded if project was abandoned
+  refundAmount: BigInt
+}
+
+# Milestone entity represents a single project milestone
+# ID Strategy: "{escrowAddress}-{milestoneId}"
+type Milestone @entity(immutable: false) {
+  # Unique identifier: escrowAddress-milestoneId
+  id: ID!
+
+  # Project this milestone belongs to
+  project: Project!
+
+  # Milestone ID in the smart contract
+  milestoneId: BigInt!
+
+  # Percentage of total project (basis points: 10000 = 100%)
+  percentage: BigInt!
+
+  # Amount in smallest unit
+  amount: BigInt!
+
+  # Milestone status: PENDING, REVISION_REQUESTED, APPROVED, DISPUTE
+  status: String!
+
+  # IPFS hash of the submission
+  submissionHash: String
+
+  # IPFS hash of revision feedback
+  revisionHash: String
+
+  # Number of submission updates/revisions
+  updateCount: BigInt!
+
+  # Timestamp of first submission
+  submittedAt: BigInt
+
+  # Timestamp when milestone was approved
+  approvedAt: BigInt
+
+  # Whether milestone was auto-approved (auto-release)
+  autoApproved: Boolean!
+
+  # Fee paid for additional updates (if any)
+  feePaid: BigInt
+}
+
+# Submission entity represents a freelancer's work submission for a milestone
+# ID Strategy: "{escrowAddress}-{milestoneId}-{updateCount}"
+type Submission @entity(immutable: false) {
+  # Unique identifier: escrowAddress-milestoneId-updateCount
+  id: ID!
+
+  # Milestone this submission is for
+  milestone: Milestone!
+
+  # Project this submission belongs to
+  project: Project!
+
+  # IPFS hash of the submitted work
+  ipfsHash: String!
+
+  # Update/revision count for this milestone
+  updateCount: BigInt!
+
+  # Timestamp of the submission
+  timestamp: BigInt!
+}
+
+# Dispute entity represents a raised dispute on a milestone
+# ID Strategy: "{escrowAddress}-{milestoneId}-dispute"
+type Dispute @entity(immutable: false) {
+  # Unique identifier: escrowAddress-milestoneId-dispute
+  id: ID!
+
+  # Project this dispute belongs to
+  project: Project!
+
+  # Milestone under dispute
+  milestone: Milestone!
+
+  # Address that raised the dispute (client or freelancer)
+  raisedBy: Bytes!
+
+  # IPFS hash of the dispute reason/evidence
+  reasonHash: String!
+
+  # Dispute status: RAISED, RESOLVED
+  status: String!
+
+  # Freelancer's share if resolved (in smallest unit)
+  freelancerShare: BigInt
+
+  # Client's share if resolved (in smallest unit)
+  clientShare: BigInt
+
+  # Timestamp when dispute was resolved
+  resolvedAt: BigInt
+
+  # Timestamp when dispute was raised
+  raisedAt: BigInt!
+}
+
+# FreelancerStats entity tracks stats for each freelancer
+# ID Strategy: "{freelancer address in lowercase}"
+type FreelancerStats @entity(immutable: false) {
+  # Freelancer's wallet address
+  id: ID!
+
+  # Total number of projects the freelancer participated in
+  totalProjects: BigInt!
+
+  # Total amount earned across all projects (in smallest unit)
+  totalEarned: BigInt!
+
+  # Number of completed projects
+  completedProjects: BigInt!
+
+  # Number of disputes raised by or against this freelancer
+  disputesRaised: BigInt!
+
+  # Number of disputes won by this freelancer
+  disputesWon: BigInt!
+
+  # Last updated timestamp
+  lastUpdatedAt: BigInt!
+}
+
+# ClientStats entity tracks stats for each client
+# ID Strategy: "{client address in lowercase}"
+type ClientStats @entity(immutable: false) {
+  # Client's wallet address
+  id: ID!
+
+  # Total number of projects created by this client
+  totalProjects: BigInt!
+
+  # Total amount spent across all projects (in smallest unit)
+  totalSpent: BigInt!
+
+  # Number of completed projects
+  completedProjects: BigInt!
+
+  # Number of disputes raised by this client
+  disputesRaised: BigInt!
+
+  # Number of disputes won by this client
+  disputesWon: BigInt!
+
+  # Last updated timestamp
+  lastUpdatedAt: BigInt!
+}
+
+# EscrowToProject helper entity maps escrow contract address to project ID
+# ID Strategy: "{escrowAddress in lowercase hex}"
+type EscrowToProject @entity(immutable: false) {
+  # Unique identifier: escrowAddress in lowercase hex
+  id: ID!
+
+  # Project ID associated with the escrow address
+  projectId: String!
+}

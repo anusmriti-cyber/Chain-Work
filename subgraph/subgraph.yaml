@@ -1,0 +1,76 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql
+
+dataSources:
+  # EscrowFactory data source - watches for ProjectCreated events
+  - kind: ethereum/contract
+    name: EscrowFactory
+    network: sepolia
+    source:
+      # EscrowFactory deployed on Sepolia
+      address: "0xdd9fb69a4c5b22618946fc99c2cee97a86940797"
+      abi: EscrowFactory
+      # Deployment block on Sepolia
+      startBlock: 10926617
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - Project
+        - FreelancerStats
+        - ClientStats
+        - EscrowToProject
+      abis:
+        - name: EscrowFactory
+          file: ./abis/EscrowFactory.json
+        - name: ProjectEscrow
+          file: ./abis/ProjectEscrow.json
+      eventHandlers:
+        - event: ProjectCreated(indexed uint256,indexed address,address,string,uint256)
+          handler: handleProjectCreated
+      file: ./src/mappings.ts
+
+templates:
+  # ProjectEscrow template - watches dynamically deployed escrow contracts
+  - kind: ethereum/contract
+    name: ProjectEscrow
+    network: sepolia
+    source:
+      abi: ProjectEscrow
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.9
+      language: wasm/assemblyscript
+      entities:
+        - Project
+        - Milestone
+        - Submission
+        - Dispute
+        - FreelancerStats
+        - ClientStats
+        - EscrowToProject
+      abis:
+        - name: ProjectEscrow
+          file: ./abis/ProjectEscrow.json
+      eventHandlers:
+        - event: ProjectAccepted(address)
+          handler: handleProjectAccepted
+        - event: MilestoneSubmitted(uint256,string)
+          handler: handleMilestoneSubmitted
+        - event: RevisionRequested(uint256,string)
+          handler: handleRevisionRequested
+        - event: MilestoneApproved(uint256)
+          handler: handleMilestoneApproved
+        - event: AutoReleased(uint256)
+          handler: handleMilestoneAutoApproved
+        - event: DisputeRaised(uint256,string,address)
+          handler: handleDisputeRaised
+        - event: DisputeResolved(uint256,uint256,uint256)
+          handler: handleDisputeResolved
+        - event: AbandonmentTriggered(uint256)
+          handler: handleProjectAbandoned
+        - event: MutualSettled(uint256,uint256,uint256)
+          handler: handleMutualSettled
+      file: ./src/mappings.ts

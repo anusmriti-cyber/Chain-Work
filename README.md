@@ -1,21 +1,21 @@
-# ⛓️ FREELANCER — Decentralized Freelancer Escrow Platform
+# ⛓️ Chain Work — Decentralized Chain Work Escrow Platform
 
 ![Solidity](https://img.shields.io/badge/Solidity-^0.8.20-blue?logo=solidity)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Network](https://img.shields.io/badge/Network-Sepolia-purple)
 
-> A trustless, milestone-based escrow system for freelancers and clients — powered by Ethereum smart contracts, IPFS, and a modern React frontend.
+> A trustless, milestone-based escrow system for Chain Works and clients — powered by Ethereum smart contracts, IPFS, and a modern React frontend.
 
 ---
 
 ## 🎯 Problem Statement
 
-Freelancing platforms charge **20–30% fees**, hold funds hostage, and offer biased dispute resolution. Clients and freelancers lack transparency over milestone approvals and payment releases.
+Freelancing platforms charge **20–30% fees**, hold funds hostage, and offer biased dispute resolution. Clients and Chain Works lack transparency over milestone approvals and payment releases.
 
 ## 💡 Solution
 
-**FREELANCER** eliminates intermediaries by using **on-chain escrow contracts** with milestone-based fund release, automated deadlines, decentralized dispute resolution, and reputation NFTs — all at a fraction of the cost.
+**Chain Work** eliminates intermediaries by using **on-chain escrow contracts** with milestone-based fund release, automated deadlines, decentralized dispute resolution, and reputation NFTs — all at a fraction of the cost.
 
 ---
 
@@ -43,16 +43,16 @@ Freelancing platforms charge **20–30% fees**, hold funds hostage, and offer bi
 ### Core
 - 🔐 **Milestone-Based Escrow** — Funds locked in smart contract, released per milestone
 - 📄 **IPFS Project Briefs** — Project details stored on decentralized storage via Pinata
-- ⏰ **Auto-Release Timer** — If client doesn't review within the deadline, funds auto-release to freelancer
+- ⏰ **Auto-Release Timer** — If client doesn't review within the deadline, funds auto-release to Chain Work
 - 🛡️ **Dispute Resolution** — Raise disputes, mutual settlement, or arbiter resolution
-- 🏆 **Reputation NFTs** — Freelancers earn on-chain reputation badges upon project completion
+- 🏆 **Reputation NFTs** — Chain Works earn on-chain reputation badges upon project completion
 - 💰 **Low Platform Fee** — Only 1.5% vs 20%+ on traditional platforms
 
 ### Frontend
 - 🌗 Dark/Light mode with smooth transitions
 - 📱 Fully responsive design
 - 🦊 MetaMask & WalletConnect via RainbowKit
-- 📊 Client & Freelancer dashboards
+- 📊 Client & Chain Work dashboards
 - 🏪 Project marketplace with search & filters
 
 ---
@@ -60,7 +60,7 @@ Freelancing platforms charge **20–30% fees**, hold funds hostage, and offer bi
 ## 📁 Project Structure
 
 ```
-FREELANCER/
+Chain Work/
 ├── contracts/               # Solidity smart contracts (Foundry)
 │   ├── src/
 │   │   ├── EscrowFactory.sol       # Factory — deploys project escrows
@@ -78,7 +78,7 @@ FREELANCER/
 │   │   ├── projects/create/        # Create project form
 │   │   ├── projects/[id]/          # Project detail & milestones
 │   │   ├── marketplace/            # Browse all projects
-│   │   └── dashboard/              # Client & Freelancer views
+│   │   └── dashboard/              # Client & Chain Work views
 │   ├── components/                 # Reusable UI components
 │   ├── hooks/                      # Custom React hooks (wagmi wrappers)
 │   ├── lib/                        # ABIs, constants, utilities
@@ -118,8 +118,8 @@ FREELANCER/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/anusmriti-cyber/FREELANCER.git
-cd FREELANCER
+git clone https://github.com/anusmriti-cyber/Chain Work.git
+cd Chain Work
 ```
 
 ### 2. Smart Contracts
@@ -205,12 +205,12 @@ ETHERSCAN_API_KEY=your_etherscan_key
 ```mermaid
 graph TD
     A[Client Creates Project] -->|Locks ETH in Escrow| B[Project Listed on Marketplace]
-    B -->|Freelancer Accepts| C[Project Active]
-    C -->|Freelancer Submits Work| D[Milestone Submitted]
-    D -->|Client Approves| E[Funds Released to Freelancer]
+    B -->|Chain Work Accepts| C[Project Active]
+    C -->|Chain Work Submits Work| D[Milestone Submitted]
+    D -->|Client Approves| E[Funds Released to Chain Work]
     D -->|Client Requests Revision| F[Revision Requested]
-    F -->|Freelancer Resubmits| D
-    D -->|Review Deadline Passes| G[Auto-Released to Freelancer]
+    F -->|Chain Work Resubmits| D
+    D -->|Review Deadline Passes| G[Auto-Released to Chain Work]
     D -->|Either Party Disputes| H[Disputed]
     H -->|Mutual Settlement| I[Funds Split by Agreement]
     H -->|Arbiter Resolution| J[Funds Split by Arbiter]
@@ -221,7 +221,7 @@ graph TD
 
 | Status | Description |
 |--------|-------------|
-| `PENDING` | Awaiting freelancer submission |
+| `PENDING` | Awaiting Chain Work submission |
 | `SUBMITTED` | Work submitted, awaiting client review |
 | `APPROVED` | Client approved, funds released |
 | `REVISION_REQUESTED` | Client requested changes |
@@ -244,7 +244,7 @@ graph TD
 ### Client Dashboard
 > Track all created projects, funds locked, and milestone progress
 
-### Freelancer Dashboard
+### Chain Work Dashboard
 > View accepted jobs, submit work, and track earnings
 
 ---
@@ -252,7 +252,7 @@ graph TD
 ## 🛡️ Security Features
 
 - **ReentrancyGuard** on all fund-releasing functions
-- **Access control** modifiers (`onlyClient`, `onlyFreelancer`, `onlyArbiter`)
+- **Access control** modifiers (`onlyClient`, `onlyChain Work`, `onlyArbiter`)
 - **SafeERC20** for token transfers
 - **Immutable milestone amounts** set at project creation
 - **Review deadline enforcement** prevents indefinite fund locking
@@ -268,13 +268,13 @@ graph TD
 - [x] Reputation NFT minting
 - [x] IPFS integration for project briefs
 - [x] Modern frontend with dark mode
-- [x] Client & Freelancer dashboards
+- [x] Client & Chain Work dashboards
 - [ ] ERC-20 token support (USDC, DAI)
 - [ ] TheGraph subgraph indexing
 - [ ] Gelato automation for auto-release
 - [ ] Multi-chain deployment (Polygon, Arbitrum)
 - [ ] Mobile-responsive PWA
-- [ ] Freelancer profiles & portfolio
+- [ ] Chain Work profiles & portfolio
 
 ---
 

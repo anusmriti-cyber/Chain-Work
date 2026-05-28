@@ -1,4 +1,4 @@
-# ⛓️ ChainWork — Decentralized Freelancer Escrow Platform
+# ⛓️ FREELANCER — Decentralized Freelancer Escrow Platform
 
 ![Solidity](https://img.shields.io/badge/Solidity-^0.8.20-blue?logo=solidity)
 ![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=next.js)
@@ -15,7 +15,7 @@ Freelancing platforms charge **20–30% fees**, hold funds hostage, and offer bi
 
 ## 💡 Solution
 
-**ChainWork** eliminates intermediaries by using **on-chain escrow contracts** with milestone-based fund release, automated deadlines, decentralized dispute resolution, and reputation NFTs — all at a fraction of the cost.
+**FREELANCER** eliminates intermediaries by using **on-chain escrow contracts** with milestone-based fund release, automated deadlines, decentralized dispute resolution, and reputation NFTs — all at a fraction of the cost.
 
 ---
 
@@ -118,8 +118,8 @@ FREELANCER/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/anusmriti-cyber/ChainWork.git
-cd ChainWork
+git clone https://github.com/anusmriti-cyber/FREELANCER.git
+cd FREELANCER
 ```
 
 ### 2. Smart Contracts
